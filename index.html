@@ -1,44 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>michelle fang</title>
 
-  <title>Michelle Fang</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- COMPUTER / DESKTOP -->
-  <main class="computer-screen">
+  <!-- The big "computer screen" -->
+  <main class="screen">
 
-    <div class="desktop-icons">
+    <!-- Top-left sun (placeholder for a light/dark toggle later) -->
+    <button class="theme-toggle" aria-label="Toggle theme">☀</button>
 
-      <!-- ABOUT ME -->
-      <div class="desktop-item">
-        <div class="folder"></div>
-        <span>About Me</span>
+    <!-- Decorative star (swap for your own image later) -->
+    <span class="deco deco-star">★</span>
+
+    <!-- Center window -->
+    <section class="window">
+      <div class="window-bar">
+        <span class="window-title">home</span>
+        <div class="window-dots">
+          <span></span><span></span><span></span>
+        </div>
       </div>
 
-      <!-- EXPERIENCES -->
-      <div class="desktop-item">
-        <div class="folder"></div>
-        <span>Experiences</span>
-      </div>
+      <div class="window-body">
+        <h1 class="greeting">hi! <span class="accent">i'm michelle</span></h1>
+        <p class="tagline">placeholder · data analyst · student</p>
 
-      <!-- PROJECTS -->
-      <div class="desktop-item">
-        <div class="folder"></div>
-        <span>Projects</span>
+        <nav class="icons">
+          <a href="#" class="icon">
+            <span class="icon-img">💬</span>
+            <span class="icon-label">about</span>
+          </a>
+          <a href="#" class="icon">
+            <span class="icon-img">🔗</span>
+            <span class="icon-label">links</span>
+          </a>
+          <a href="#" class="icon">
+            <span class="icon-img">📁</span>
+            <span class="icon-label">work</span>
+          </a>
+          <a href="#" class="icon">
+            <span class="icon-img">📄</span>
+            <span class="icon-label">resume</span>
+          </a>
+          <a href="#" class="icon">
+            <span class="icon-img">✉️</span>
+            <span class="icon-label">contact</span>
+          </a>
+        </nav>
       </div>
+    </section>
 
-    </div>
+    <!-- Pink "ground" at the bottom of the screen -->
+    <div class="ground"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="https://github.com/michellefangg" aria-label="GitHub">gh</a>
+        <a href="#" aria-label="Email">@</a>
+      </div>
+      <p>© 2026 Michelle Fang</p>
+    </footer>
+
+    <!-- Bottom-right decoration (placeholder for a mascot/image) -->
+    <span class="deco deco-corner">🌸</span>
 
   </main>
 
 </body>
-
 </html>
