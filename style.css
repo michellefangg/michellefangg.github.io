@@ -1,172 +1,168 @@
-/* ------------------------------
-   COLOURS
------------------------------- */
-
+/* ===== Colors (change these to restyle the whole site) ===== */
 :root {
-  --background: #e6d6d6;
-  --desktop: #f9f7f6;
-  --folder: #e6d6d6;
-  --folder-dark: #cbaaaa;
-  --text: #4a4141;
+  --screen: #f9f7f6;      /* off-white */
+  --pink: #e6d6d6;        /* primary pink */
+  --pink-dark: #b98585;   /* accent for name + shadow */
+  --text: #3a3a3a;
+  --bar: #4a4a4a;         /* window title bar */
 }
 
-
-/* ------------------------------
-   PAGE
------------------------------- */
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
+  background: var(--pink);
   min-height: 100vh;
-
-  background-color: var(--background);
-
   display: flex;
-  justify-content: center;
   align-items: center;
-
-  font-family: Arial, Helvetica, sans-serif;
-
+  justify-content: center;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   color: var(--text);
 }
 
-
-/* ------------------------------
-   COMPUTER SCREEN / DESKTOP
------------------------------- */
-
-.computer-screen {
-
+/* ===== The computer screen ===== */
+.screen {
   position: relative;
-
   width: 92vw;
   height: 88vh;
+  background: var(--screen);
+  border-radius: 6px;
+  box-shadow: 14px 14px 0 var(--pink-dark);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-  background-color: var(--desktop);
+.corner-icon {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-size: 26px;
+}
 
-  border: 2px solid #d8cece;
-  border-radius: 4px;
+.sticker {
+  position: absolute;
+  top: 10%;
+  left: 28%;
+  font-size: 48px;
+  color: var(--pink-dark);
+  z-index: 3;
+}
 
-  /* Offset effect */
-  box-shadow: 14px 14px 0 #cbaaaa;
+/* Wavy pink ground at the bottom */
+.ground {
+  position: absolute;
+  left: -5%;
+  bottom: -40px;
+  width: 110%;
+  height: 42%;
+  background: linear-gradient(var(--pink), #f1e7e7);
+  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+  z-index: 1;
+}
 
+footer {
+  position: absolute;
+  bottom: 14px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: #7a6a6a;
+  z-index: 2;
+}
+
+/* ===== The window ===== */
+.window {
+  position: relative;
+  z-index: 2;
+  width: min(640px, 88%);
+  background: #ffffff;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  box-shadow: 0 6px 0 #d9caca;
   overflow: hidden;
 }
 
-
-/* ------------------------------
-   DESKTOP ICON AREA
------------------------------- */
-
-.desktop-icons {
-
-  position: absolute;
-
-  top: 45px;
-  left: 35px;
-
+.title-bar {
+  background: var(--bar);
+  color: #fff;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 15px;
   display: flex;
-  flex-direction: column;
-
-  gap: 35px;
+  justify-content: space-between;
+  align-items: center;
 }
 
+.dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--pink);
+}
 
-/* ------------------------------
-   INDIVIDUAL DESKTOP ICON
------------------------------- */
-
-.desktop-item {
-
-  width: 100px;
-
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-
-  gap: 7px;
-
-  cursor: default;
-
-  color: var(--text);
-
-  font-size: 14px;
-
+.window-body {
+  padding: 70px 30px 60px;
   text-align: center;
 }
 
-
-/* ------------------------------
-   FOLDER ICON
------------------------------- */
-
-.folder {
-
-  position: relative;
-
-  width: 64px;
-  height: 45px;
-
-  background-color: var(--folder);
-
-  border: 2px solid var(--folder-dark);
-
-  border-radius: 4px;
+h1 {
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 400;
 }
 
-
-/* Folder tab */
-
-.folder::before {
-
-  content: "";
-
-  position: absolute;
-
-  width: 28px;
-  height: 10px;
-
-  left: 5px;
-  top: -11px;
-
-  background-color: var(--folder);
-
-  border: 2px solid var(--folder-dark);
-  border-bottom: none;
-
-  border-radius: 5px 5px 0 0;
+.name {
+  color: var(--pink-dark);
+  font-weight: 600;
 }
 
-
-/* ------------------------------
-   HOVER EFFECT
------------------------------- */
-
-.desktop-item:hover .folder {
-  background-color: #ddc6c6;
+.subtitle {
+  margin-top: 8px;
+  font-size: 18px;
+  color: #777;
 }
 
+/* ===== Icons ===== */
+.icons {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
 
-/* ------------------------------
-   MOBILE
------------------------------- */
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text);
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
 
+.icon:hover { transform: translateY(-4px); }
+
+.icon svg {
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 6px;
+}
+
+.icon svg .fill { fill: var(--text); }
+
+/* ===== Phones ===== */
 @media (max-width: 600px) {
-
-  .computer-screen {
-    width: 92vw;
-    height: 90vh;
-  }
-
-  .desktop-icons {
-    top: 35px;
-    left: 20px;
-  }
-
+  .screen { height: 92vh; }
+  .window-body { padding: 50px 20px 40px; }
+  .sticker { left: 8%; }
 }
