@@ -5,7 +5,6 @@
 
   --sky: #edf7fc;
   --grass: #d6f3c9;
-  --grass-light: #e8f9df;
 
   --border: #b5a3aa;
   --brown: #594039;
@@ -18,6 +17,11 @@
   padding: 0;
 }
 
+html,
+body {
+  min-height: 100%;
+}
+
 body {
   min-height: 100vh;
 
@@ -27,21 +31,27 @@ body {
   align-items: center;
   justify-content: center;
 
+  padding: 28px;
+
   color: var(--brown);
 }
 
 
-/* OUTER SCREEN */
+/* ========================================
+   OUTER SCREEN
+======================================== */
 
 .screen {
   position: relative;
 
-  width: 92vw;
-  height: 88vh;
+  width: min(92vw, 1450px);
+  height: min(90vh, 850px);
+
+  min-height: 650px;
 
   background: var(--screen);
 
-  border-radius: 6px;
+  border-radius: 8px;
 
   box-shadow: 14px 14px 0 var(--shadow);
 
@@ -49,7 +59,9 @@ body {
 }
 
 
-/* SUN */
+/* ========================================
+   SUN
+======================================== */
 
 .corner-icon {
   position: absolute;
@@ -57,24 +69,26 @@ body {
   top: 18px;
   left: 22px;
 
-  font-size: 28px;
+  font-size: 30px;
 
   color: var(--brown);
 
-  z-index: 4;
+  z-index: 5;
 }
 
 
-/* PINK WAVE */
+/* ========================================
+   PINK BOTTOM WAVE
+======================================== */
 
 .ground {
   position: absolute;
 
   left: -5%;
-  bottom: -50px;
+  bottom: -55px;
 
   width: 110%;
-  height: 29%;
+  height: 28%;
 
   background: var(--pink);
 
@@ -84,16 +98,22 @@ body {
 }
 
 
-/* INTERACTIVE DESKTOP */
+/* ========================================
+   COMPUTER DESKTOP
+======================================== */
 
 .desktop {
   position: absolute;
 
-  left: 5%;
-  top: 10%;
+  top: 9%;
+  left: 50%;
 
-  width: 90%;
-  height: 76%;
+  transform: translateX(-50%);
+
+  width: 88%;
+  max-width: 1250px;
+
+  aspect-ratio: 16 / 9;
 
   background: var(--sky);
 
@@ -105,7 +125,9 @@ body {
 }
 
 
-/* PIXEL CLOUDS */
+/* ========================================
+   PIXEL CLOUDS
+======================================== */
 
 .cloud {
   position: absolute;
@@ -147,40 +169,42 @@ body {
 }
 
 .cloud-one {
-  left: 27%;
-  top: 18%;
+  left: 29%;
+  top: 19%;
 
-  transform: scale(1.4);
+  transform: scale(1.25);
 }
 
 .cloud-two {
-  right: 12%;
-  top: 16%;
-
-  transform: scale(.8);
-}
-
-.cloud-three {
-  left: 18%;
-  top: 43%;
+  right: 13%;
+  top: 17%;
 
   transform: scale(.75);
 }
 
+.cloud-three {
+  left: 24%;
+  top: 48%;
+
+  transform: scale(.65);
+}
+
 .cloud-four {
   right: 4%;
-  top: 50%;
+  top: 48%;
 
-  transform: scale(.7);
+  transform: scale(.65);
 }
 
 
-/* PIXEL HILLS */
+/* ========================================
+   PIXEL HILLS
+======================================== */
 
 .hill {
   position: absolute;
 
-  bottom: -5%;
+  bottom: -3%;
 
   background: var(--grass);
 
@@ -188,30 +212,26 @@ body {
 
   clip-path: polygon(
     0% 100%,
-    0% 65%,
-    5% 65%,
-    5% 57%,
-    10% 57%,
-    10% 48%,
-    16% 48%,
-    16% 39%,
-    23% 39%,
-    23% 31%,
-    31% 31%,
-    31% 25%,
-    41% 25%,
-    41% 29%,
-    50% 29%,
-    50% 35%,
-    60% 35%,
-    60% 42%,
-    70% 42%,
-    70% 50%,
-    80% 50%,
-    80% 58%,
-    90% 58%,
-    90% 66%,
-    100% 66%,
+    0% 72%,
+    6% 72%,
+    6% 62%,
+    13% 62%,
+    13% 52%,
+    21% 52%,
+    21% 43%,
+    30% 43%,
+    30% 36%,
+    40% 36%,
+    40% 40%,
+    50% 40%,
+    50% 46%,
+    61% 46%,
+    61% 53%,
+    72% 53%,
+    72% 61%,
+    84% 61%,
+    84% 70%,
+    100% 70%,
     100% 100%
   );
 }
@@ -220,35 +240,37 @@ body {
   left: -5%;
 
   width: 72%;
-  height: 45%;
+  height: 35%;
 }
 
 .hill-two {
   right: -5%;
 
   width: 53%;
-  height: 38%;
+  height: 30%;
 }
 
 
-/* DESKTOP ICONS */
+/* ========================================
+   DESKTOP ICONS
+======================================== */
 
 .desktop-icons {
   position: absolute;
 
-  left: 26px;
-  top: 28px;
+  left: 28px;
+  top: 25px;
 
   display: flex;
   flex-direction: column;
 
-  gap: 21px;
+  gap: 14px;
 
   z-index: 5;
 }
 
 .icon {
-  width: 88px;
+  width: 105px;
 
   display: flex;
   flex-direction: column;
@@ -260,24 +282,26 @@ body {
 
   font-family: "Roboto Mono", "Courier New", monospace;
 
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 
   text-align: center;
+
+  padding: 3px;
 
   transition: transform .15s ease, opacity .15s ease;
 }
 
 .icon:hover {
-  transform: translateY(-3px);
-  opacity: .75;
+  transform: translateY(-2px);
+  opacity: .72;
 }
 
 .icon svg {
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
 
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 
   fill: none;
   stroke: var(--brown);
@@ -292,13 +316,17 @@ body {
 }
 
 
-/* MICHELLE'S DESKTOP */
+/* ========================================
+   TITLE
+======================================== */
 
 .desktop-title {
   position: absolute;
 
-  right: 9%;
-  top: 34%;
+  top: 31%;
+  right: 10%;
+
+  width: 45%;
 
   z-index: 4;
 
@@ -308,19 +336,27 @@ body {
 .desktop-title h1 {
   font-family: "Pixelify Sans", "Courier New", monospace;
 
-  font-size: clamp(50px, 5.2vw, 82px);
+  font-size: clamp(52px, 4.5vw, 72px);
 
   font-weight: 400;
 
-  line-height: .93;
+  line-height: .92;
 
   letter-spacing: 1px;
 
   color: var(--brown);
 }
 
+/* Guarantees exactly two lines */
+.desktop-title h1 span {
+  display: block;
+  white-space: nowrap;
+}
 
-/* FOOTER */
+
+/* ========================================
+   FOOTER
+======================================== */
 
 footer {
   position: absolute;
@@ -337,53 +373,122 @@ footer {
 
   color: var(--brown);
 
-  z-index: 4;
+  z-index: 5;
 }
 
 
-/* MOBILE */
+/* ========================================
+   SMALLER LAPTOPS
+======================================== */
 
-@media (max-width: 700px) {
+@media (max-width: 1100px) {
+
+  body {
+    padding: 18px;
+  }
 
   .screen {
     width: 94vw;
-    height: 92vh;
+    height: auto;
+
+    min-height: 680px;
   }
 
   .desktop {
-    left: 5%;
-    top: 8%;
-
     width: 90%;
-    height: 80%;
 
-    border-width: 6px;
+    top: 8%;
   }
 
   .desktop-icons {
-    left: 8px;
-    top: 18px;
+    left: 18px;
+    top: 20px;
 
-    gap: 18px;
+    gap: 10px;
   }
 
   .icon {
-    width: 65px;
-    font-size: 10px;
+    width: 85px;
+
+    font-size: 11px;
   }
 
   .icon svg {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
   }
 
   .desktop-title {
-    right: 5%;
-    top: 38%;
+    right: 7%;
   }
 
   .desktop-title h1 {
-    font-size: clamp(33px, 9vw, 55px);
+    font-size: clamp(40px, 6vw, 60px);
+  }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .screen {
+    width: 95vw;
+    min-height: 650px;
+  }
+
+  .corner-icon {
+    font-size: 23px;
+  }
+
+  .desktop {
+    width: 92%;
+
+    border-width: 6px;
+
+    top: 8%;
+  }
+
+  .desktop-icons {
+    left: 5px;
+    top: 10px;
+
+    gap: 5px;
+  }
+
+  .icon {
+    width: 60px;
+
+    font-size: 8px;
+  }
+
+  .icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .desktop-title {
+    right: 4%;
+    top: 33%;
+
+    width: 50%;
+  }
+
+  .desktop-title h1 {
+    font-size: clamp(25px, 7vw, 40px);
+  }
+
+  footer {
+    bottom: 12px;
+
+    font-size: 9px;
   }
 
 }
