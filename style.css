@@ -51,9 +51,9 @@ body {
 
   background: var(--screen);
 
+  /* Uniform border around all 4 sides */
+  border: 5px solid var(--shadow);
   border-radius: 8px;
-
-  box-shadow: 14px 14px 0 var(--shadow);
 
   overflow: hidden;
 }
