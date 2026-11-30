@@ -8,7 +8,8 @@
 
   --border: #b5a3aa;
   --brown: #594039;
-  --shadow: #d9b8b8;
+
+  --outer-border: #dfcaca;
 }
 
 * {
@@ -51,8 +52,8 @@ body {
 
   background: var(--screen);
 
-  /* Uniform border around all 4 sides */
-  border: 5px solid var(--shadow);
+  /* Uniform border on all four sides */
+  border: 5px solid var(--outer-border);
   border-radius: 8px;
 
   overflow: hidden;
@@ -67,7 +68,7 @@ body {
   position: absolute;
 
   top: 18px;
-  left: 22px;
+  left: 32px;
 
   font-size: 30px;
 
@@ -306,7 +307,9 @@ body {
   fill: none;
   stroke: var(--brown);
 
-  stroke-width: 2;
+  /* Thicker icons without increasing icon size */
+  stroke-width: 3;
+
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -317,14 +320,16 @@ body {
 
 
 /* ========================================
-   TITLE
+   MICHELLE'S DESKTOP
 ======================================== */
 
 .desktop-title {
   position: absolute;
 
   top: 31%;
-  right: 10%;
+
+  /* Smaller right value = moves title right */
+  right: 7%;
 
   width: 45%;
 
@@ -340,155 +345,4 @@ body {
 
   font-weight: 400;
 
-  line-height: .92;
-
-  letter-spacing: 1px;
-
-  color: var(--brown);
-}
-
-/* Guarantees exactly two lines */
-.desktop-title h1 span {
-  display: block;
-  white-space: nowrap;
-}
-
-
-/* ========================================
-   FOOTER
-======================================== */
-
-footer {
-  position: absolute;
-
-  bottom: 18px;
-
-  width: 100%;
-
-  text-align: center;
-
-  font-family: "Roboto Mono", monospace;
-
-  font-size: 11px;
-
-  color: var(--brown);
-
-  z-index: 5;
-}
-
-
-/* ========================================
-   SMALLER LAPTOPS
-======================================== */
-
-@media (max-width: 1100px) {
-
-  body {
-    padding: 18px;
-  }
-
-  .screen {
-    width: 94vw;
-    height: auto;
-
-    min-height: 680px;
-  }
-
-  .desktop {
-    width: 90%;
-
-    top: 8%;
-  }
-
-  .desktop-icons {
-    left: 18px;
-    top: 20px;
-
-    gap: 10px;
-  }
-
-  .icon {
-    width: 85px;
-
-    font-size: 11px;
-  }
-
-  .icon svg {
-    width: 44px;
-    height: 44px;
-  }
-
-  .desktop-title {
-    right: 7%;
-  }
-
-  .desktop-title h1 {
-    font-size: clamp(40px, 6vw, 60px);
-  }
-
-}
-
-
-/* ========================================
-   MOBILE
-======================================== */
-
-@media (max-width: 700px) {
-
-  body {
-    padding: 10px;
-  }
-
-  .screen {
-    width: 95vw;
-    min-height: 650px;
-  }
-
-  .corner-icon {
-    font-size: 23px;
-  }
-
-  .desktop {
-    width: 92%;
-
-    border-width: 6px;
-
-    top: 8%;
-  }
-
-  .desktop-icons {
-    left: 5px;
-    top: 10px;
-
-    gap: 5px;
-  }
-
-  .icon {
-    width: 60px;
-
-    font-size: 8px;
-  }
-
-  .icon svg {
-    width: 30px;
-    height: 30px;
-  }
-
-  .desktop-title {
-    right: 4%;
-    top: 33%;
-
-    width: 50%;
-  }
-
-  .desktop-title h1 {
-    font-size: clamp(25px, 7vw, 40px);
-  }
-
-  footer {
-    bottom: 12px;
-
-    font-size: 9px;
-  }
-
-}
+  line
