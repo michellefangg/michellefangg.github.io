@@ -31,6 +31,8 @@ body {
   align-items: center;
 
   font-family: Arial, Helvetica, sans-serif;
+
+  color: var(--text);
 }
 
 
@@ -50,7 +52,7 @@ body {
   border: 2px solid #d8cece;
   border-radius: 4px;
 
-  /* Offset effect from your reference */
+  /* Offset effect */
   box-shadow: 14px 14px 0 #cbaaaa;
 
   overflow: hidden;
@@ -143,7 +145,7 @@ body {
 
 
 /* ------------------------------
-   SMALL HOVER EFFECT
+   HOVER EFFECT
 ------------------------------ */
 
 .desktop-item:hover .folder {
