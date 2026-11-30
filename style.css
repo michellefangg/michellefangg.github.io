@@ -1,168 +1,230 @@
-/* ===== Colors (change these to restyle the whole site) ===== */
+/* ========== COLOURS (edit these to restyle everything) ========== */
 :root {
-  --screen: #f9f7f6;      /* off-white */
-  --pink: #e6d6d6;        /* primary pink */
-  --pink-dark: #b98585;   /* accent for name + shadow */
-  --text: #3a3a3a;
-  --bar: #4a4a4a;         /* window title bar */
+  --bg: #f9f7f6;           /* off-white screen */
+  --primary: #e6d6d6;      /* soft pink */
+  --primary-dark: #c9aeae; /* deeper pink for shadow/borders */
+  --accent: #b07f86;       /* readable pink for text */
+  --ink: #3a3535;          /* dark text + title bar */
+  --muted: #7a7272;        /* grey subtitle text */
+  --window: #ffffff;       /* window background */
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ========== RESET ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  background: var(--pink);
   min-height: 100vh;
+  background: var(--primary);
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
-  color: var(--text);
+  padding: 3vh 3vw;
 }
 
-/* ===== The computer screen ===== */
+/* ========== THE "SCREEN" ========== */
 .screen {
   position: relative;
-  width: 92vw;
-  height: 88vh;
-  background: var(--screen);
+  width: min(94vw, 1500px);
+  height: min(90vh, 950px);
+  background: var(--bg);
   border-radius: 6px;
-  box-shadow: 14px 14px 0 var(--pink-dark);
+  box-shadow: 14px 14px 0 var(--primary-dark);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.corner-icon {
-  position: absolute;
-  top: 18px;
-  left: 22px;
-  font-size: 26px;
-}
-
-.sticker {
-  position: absolute;
-  top: 10%;
-  left: 28%;
-  font-size: 48px;
-  color: var(--pink-dark);
-  z-index: 3;
-}
-
-/* Wavy pink ground at the bottom */
+/* Pink ground at the bottom */
 .ground {
   position: absolute;
-  left: -5%;
-  bottom: -40px;
-  width: 110%;
-  height: 42%;
-  background: linear-gradient(var(--pink), #f1e7e7);
-  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
-  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  background: linear-gradient(to bottom, var(--primary), #f3eaea);
+  border-top-left-radius: 50% 20px;
+  border-top-right-radius: 50% 20px;
+  z-index: 0;
 }
 
-footer {
-  position: absolute;
-  bottom: 14px;
-  width: 100%;
-  text-align: center;
-  font-size: 12px;
-  color: #7a6a6a;
-  z-index: 2;
-}
-
-/* ===== The window ===== */
+/* ========== CENTER WINDOW ========== */
 .window {
   position: relative;
   z-index: 2;
-  width: min(640px, 88%);
-  background: #ffffff;
-  border: 1px solid #cfcfcf;
-  border-radius: 6px;
-  box-shadow: 0 6px 0 #d9caca;
+  width: clamp(320px, 45%, 720px);
+  background: var(--window);
+  border: 1.5px solid #d8cfcf;
+  border-radius: 8px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
   overflow: hidden;
+  margin-bottom: 6vh;
 }
 
-.title-bar {
-  background: var(--bar);
+.window-bar {
+  background: var(--ink);
   color: #fff;
   padding: 10px 16px;
-  font-weight: 600;
-  font-size: 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-weight: 700;
 }
 
-.dots span {
+.window-dots span {
   display: inline-block;
   width: 10px;
   height: 10px;
-  margin-left: 6px;
   border-radius: 50%;
-  background: var(--pink);
+  background: var(--primary);
+  margin-left: 6px;
 }
 
 .window-body {
-  padding: 70px 30px 60px;
+  padding: clamp(40px, 8vh, 90px) 24px;
   text-align: center;
 }
 
-h1 {
-  font-size: clamp(36px, 6vw, 60px);
-  font-weight: 400;
+.greeting {
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 500;
 }
 
-.name {
-  color: var(--pink-dark);
-  font-weight: 600;
+.accent {
+  color: var(--accent);
+  font-weight: 700;
 }
 
-.subtitle {
+.tagline {
+  color: var(--muted);
   margin-top: 8px;
-  font-size: 18px;
-  color: #777;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
 }
 
-/* ===== Icons ===== */
+/* ========== ICONS ========== */
 .icons {
-  margin-top: 44px;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 28px;
+  gap: clamp(16px, 3vw, 36px);
+  margin-top: 48px;
 }
 
 .icon {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 6px;
   text-decoration: none;
-  color: var(--text);
-  font-family: "Courier New", monospace;
-  font-size: 13px;
-  font-weight: 700;
-  transition: transform 0.2s;
+  color: var(--ink);
+  transition: transform 0.15s ease;
 }
 
-.icon:hover { transform: translateY(-4px); }
+.icon:hover {
+  transform: translateY(-4px);
+}
 
-.icon svg {
-  width: 52px;
-  height: 52px;
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.icon-img {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  background: var(--bg);
+  border: 1.5px solid var(--primary-dark);
+  border-radius: 12px;
+}
+
+.icon-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ========== DECORATIONS ========== */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--ink);
+  cursor: pointer;
+  z-index: 3;
+}
+
+.deco {
+  position: absolute;
+  z-index: 3;
+  user-select: none;
+}
+
+.deco-star {
+  top: 12%;
+  left: 27%;
+  font-size: 3rem;
+  color: var(--accent);
+  transform: rotate(-12deg);
+}
+
+.deco-corner {
+  bottom: 24px;
+  right: 28px;
+  font-size: 2.6rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  z-index: 2;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
   margin-bottom: 6px;
 }
 
-.icon svg .fill { fill: var(--text); }
+.socials a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
 
-/* ===== Phones ===== */
-@media (max-width: 600px) {
-  .screen { height: 92vh; }
-  .window-body { padding: 50px 20px 40px; }
-  .sticker { left: 8%; }
+/* ========== MOBILE ========== */
+@media (max-width: 700px) {
+  .screen {
+    height: auto;
+    min-height: 90vh;
+    padding: 80px 0 130px;
+  }
+  .window {
+    width: 90%;
+  }
+  .deco-star {
+    top: 4%;
+    left: 50%;
+  }
 }
