@@ -1,219 +1,149 @@
 :root {
-  --page-background: #ffffff;
-  --screen: #f9f7f6;
-  --pink: #f8e5e5;
-
-  --border: #b5a3aa;
-  --brown: #594039;
-
-  --outer-border: #dfcaca;
+ --page-background: #fdf9fb;
+ --screen: #fbf3f7;
+ --pink: #f6d4e1;
+ --border: #a08bc6;
+ --brown: #4a3a5c;
+ --outer-border: #e6cfe2;
 }
-
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
 }
-
 html,
 body {
-  min-height: 100%;
+ min-height: 100%;
 }
-
 body {
-  min-height: 100vh;
-
-  background: var(--page-background);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 28px;
-
-  color: var(--brown);
+ min-height: 100vh;
+ background: var(--page-background);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 28px;
+ color: var(--brown);
 }
 
-
 /* ========================================
-   OUTER SCREEN
+ OUTER SCREEN
 ======================================== */
-
 .screen {
-  position: relative;
-
-  width: min(92vw, 1450px);
-  height: min(90vh, 850px);
-
-  min-height: 650px;
-
-  background: var(--screen);
-
-  border: 5px solid var(--outer-border);
-  border-radius: 8px;
-
-  overflow: hidden;
+ position: relative;
+ width: min(92vw, 1450px);
+ height: min(90vh, 850px);
+ min-height: 650px;
+ background: var(--screen);
+ border: 5px solid var(--outer-border);
+ border-radius: 8px;
+ overflow: hidden;
 }
 
-
 /* ========================================
-   SUN
+ SUN
 ======================================== */
-
 .corner-icon {
-  position: absolute;
-
-  top: 18px;
-  left: 32px;
-
-  font-size: 30px;
-
-  color: var(--brown);
-
-  z-index: 5;
+ position: absolute;
+ top: 18px;
+ left: 32px;
+ font-size: 30px;
+ color: var(--brown);
+ z-index: 5;
 }
 
-
 /* ========================================
-   PINK BOTTOM WAVE
+ PINK BOTTOM WAVE
 ======================================== */
-
 .ground {
-  position: absolute;
-
-  left: -5%;
-  bottom: -55px;
-
-  width: 110%;
-  height: 28%;
-
-  background: var(--pink);
-
-  border-radius: 50% 50% 0 0 / 14% 14% 0 0;
-
-  z-index: 1;
+ position: absolute;
+ left: -5%;
+ bottom: -55px;
+ width: 110%;
+ height: 28%;
+ background: var(--pink);
+ border-radius: 50% 50% 0 0 / 14% 14% 0 0;
+ z-index: 1;
 }
 
-
 /* ========================================
-   COMPUTER DESKTOP
+ COMPUTER DESKTOP
 ======================================== */
-
 .desktop {
-  position: absolute;
-
-  top: 9%;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  width: 88%;
-  max-width: 1250px;
-
-  aspect-ratio: 16 / 9;
-
-  background-image: url("assets/day_v2.gif");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  image-rendering: pixelated;
-
-  border: 8px solid var(--border);
-
-  overflow: hidden;
-
-  z-index: 2;
+ position: absolute;
+ top: 9%;
+ left: 50%;
+ transform: translateX(-50%);
+ width: 88%;
+ max-width: 1250px;
+ aspect-ratio: 16 / 9;
+ background-image: url("assets/day_v5.gif");
+ background-size: 100% 100%;
+ background-position: center;
+ background-repeat: no-repeat;
+ image-rendering: pixelated;
+ border: 8px solid var(--border);
+ overflow: hidden;
+ z-index: 2;
 }
 
-
 /* ========================================
-   DESKTOP ICONS
+ DESKTOP ICONS
 ======================================== */
-
 .desktop-icons {
-  position: absolute;
-
-  left: 28px;
-  top: 25px;
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 14px;
-
-  z-index: 5;
+ position: absolute;
+ left: 28px;
+ top: 25px;
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ z-index: 5;
 }
-
 .icon {
-  width: 105px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  text-decoration: none;
-
-  color: var(--brown);
-
-  font-family: "Roboto Mono", "Courier New", monospace;
-
-  font-size: 13px;
-  font-weight: 500;
-
-  text-align: center;
-
-  padding: 3px;
-
-  transition: transform .15s ease, opacity .15s ease;
+ width: 105px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ text-decoration: none;
+ color: var(--brown);
+ font-family: "Roboto Mono", "Courier New", monospace;
+ font-size: 13px;
+ font-weight: 500;
+ text-align: center;
+ padding: 3px;
+ transition: transform .15s ease, opacity .15s ease;
 }
-
 .icon:hover {
-  transform: translateY(-2px);
-  opacity: .72;
+ transform: translateY(-2px);
+ opacity: .72;
 }
-
 .icon svg {
-  width: 52px;
-  height: 52px;
-
-  margin-bottom: 3px;
-
-  fill: none;
-  stroke: var(--brown);
-
-  stroke-width: 3;
-
-  stroke-linecap: round;
-  stroke-linejoin: round;
+ width: 52px;
+ height: 52px;
+ margin-bottom: 3px;
+ fill: none;
+ stroke: var(--brown);
+ stroke-width: 3;
+ stroke-linecap: round;
+ stroke-linejoin: round;
 }
-
 .icon svg .fill {
-  fill: var(--brown);
+ fill: var(--brown);
 }
-
 
 /* ========================================
-   MICHELLE'S DESKTOP
+ MICHELLE'S DESKTOP
 ======================================== */
-
 .desktop-title {
-  position: absolute;
-
-  top: 31%;
-  right: 7%;
-
-  width: 45%;
-
-  z-index: 4;
-
-  text-align: left;
+ position: absolute;
+ top: 31%;
+ right: 7%;
+ width: 45%;
+ z-index: 4;
+ text-align: left;
 }
-
 .desktop-title h1 {
-  font-family: "Pixelify Sans", "Courier New", monospace;
-
-  font-size: clamp(52px, 4.5vw, 72px);
-
-  font-weight: 400;
+ font-family: "Pixelify Sans", "Courier New", monospace;
+ font-size: clamp(52px, 4.5vw, 72px);
+ font-weight: 400;
+ text-shadow: 3px 3px 0 #f9d9e6;
 }
