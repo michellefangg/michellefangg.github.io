@@ -1,101 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Michelle Fang</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Michelle Fang</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+ <main class="screen">
+ <div class="corner-icon">☀</div>
+ <div class="ground"></div>
+ <section class="desktop">
+ <!-- CLOUDS -->
+ <div class="cloud cloud-one"></div>
+ <div class="cloud cloud-two"></div>
+ <div class="cloud cloud-three"></div>
+ <div class="cloud cloud-four"></div>
+ <!-- HILLS -->
+ <div class="hill hill-one"></div>
+ <div class="hill hill-two"></div>
+ <!-- DESKTOP ICONS -->
+ <nav class="desktop-icons">
+ <a href="#" class="icon" id="open-about">
+ <svg viewBox="0 0 48 48">
+ <circle cx="24" cy="24" r="18"/>
+ <line x1="24" y1="21" x2="24" y2="33"/>
+ <circle cx="24" cy="15" r="1.5" class="fill"/>
+ </svg>
+ <span>about</span>
+ </a>
+ <a href="#" class="icon">
+ <svg viewBox="0 0 48 48">
+ <rect x="6" y="14" width="36" height="28" rx="2"/>
+ <path d="M6 14 L6 9 L19 9 L23 14"/>
+ </svg>
+ <span>projects</span>
+ </a>
+ <a href="#" class="icon">
+ <svg viewBox="0 0 48 48">
+ <rect x="8" y="14" width="32" height="24" rx="2"/>
+ <path d="M18 14 V10 H30 V14"/>
+ <line x1="8" y1="24" x2="40" y2="24"/>
+ </svg>
+ <span>experience</span>
+ </a>
+ <a href="#" class="icon">
+ <svg viewBox="0 0 48 48">
+ <path d="M12 6 H30 L38 14 V42 H12 Z"/>
+ <path d="M30 6 V14 H38"/>
+ <line x1="18" y1="24" x2="32" y2="24"/>
+ <line x1="18" y1="30" x2="32" y2="30"/>
+ </svg>
+ <span>resume</span>
+ </a>
+ <a href="#" class="icon">
+ <svg viewBox="0 0 48 48">
+ <rect x="6" y="12" width="36" height="26" rx="2"/>
+ <path d="M6 12 L24 27 L42 12"/>
+ </svg>
+ <span>contact</span>
+ </a>
+ </nav>
+ <!-- TITLE -->
+ <div class="desktop-title">
+ <h1>
+ <span>michelle's</span>
+ <span>desktop</span>
+ </h1>
+ </div>
 
-  <main class="screen">
+ <!-- ABOUT WINDOW -->
+ <section class="window" id="about-window" role="dialog" aria-label="about" hidden>
+ <div class="window-bar">
+ <span>about</span>
+ <button type="button" class="window-close" aria-label="Close about window">[x]</button>
+ </div>
 
-    <div class="corner-icon">☀</div>
+ <div class="about-head">
+ <img src="assets/me.jpg" alt="Michelle Fang" class="about-photo">
+ <div>
+ <h2 class="about-name">Michelle Fang<span>方心怡</span></h2>
+ <p class="about-sub">Toronto · UofT St. George<br>Mathematics &amp; Statistics</p>
+ </div>
+ </div>
 
-    <div class="ground"></div>
+ <div class="window-body">
+ <p class="about-intro"><b>hi!</b> i'm michelle, here are some fun facts about me :)</p>
+ <div class="fact-grid">
+ <figure class="fact">
+ <img src="assets/sticker.jpg" alt="Stickers from my small business">
+ <figcaption>I run my own small business selling stickers</figcaption>
+ </figure>
+ <figure class="fact">
+ <img src="assets/pasta.jpg" alt="A pasta dish">
+ <figcaption>I try a new pasta recipe every week</figcaption>
+ </figure>
+ <figure class="fact">
+ <img src="assets/cafe.jpg" alt="A cafe">
+ <figcaption>I enjoy trying new cafes</figcaption>
+ </figure>
+ <figure class="fact">
+ <img src="assets/pc.jpg" alt="The computer I built">
+ <figcaption>I built my own computer</figcaption>
+ </figure>
+ <figure class="fact">
+ <img src="assets/ramen.jpg" alt="A bowl of ramen">
+ <figcaption>favorite food: soups, ramen &amp; fries</figcaption>
+ </figure>
+ </div>
+ </div>
+ </section>
+ </section>
+ </main>
 
-    <section class="desktop">
-
-      <!-- CLOUDS -->
-      <div class="cloud cloud-one"></div>
-      <div class="cloud cloud-two"></div>
-      <div class="cloud cloud-three"></div>
-      <div class="cloud cloud-four"></div>
-
-      <!-- HILLS -->
-      <div class="hill hill-one"></div>
-      <div class="hill hill-two"></div>
-
-      <!-- DESKTOP ICONS -->
-      <nav class="desktop-icons">
-
-        <a href="#" class="icon">
-          <svg viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="18"/>
-            <line x1="24" y1="21" x2="24" y2="33"/>
-            <circle cx="24" cy="15" r="1.5" class="fill"/>
-          </svg>
-          <span>about</span>
-        </a>
-
-        <a href="#" class="icon">
-          <svg viewBox="0 0 48 48">
-            <rect x="6" y="14" width="36" height="28" rx="2"/>
-            <path d="M6 14 L6 9 L19 9 L23 14"/>
-          </svg>
-          <span>projects</span>
-        </a>
-
-        <a href="#" class="icon">
-          <svg viewBox="0 0 48 48">
-            <rect x="8" y="14" width="32" height="24" rx="2"/>
-            <path d="M18 14 V10 H30 V14"/>
-            <line x1="8" y1="24" x2="40" y2="24"/>
-          </svg>
-          <span>experience</span>
-        </a>
-
-        <a href="#" class="icon">
-          <svg viewBox="0 0 48 48">
-            <path d="M12 6 H30 L38 14 V42 H12 Z"/>
-            <path d="M30 6 V14 H38"/>
-            <line x1="18" y1="24" x2="32" y2="24"/>
-            <line x1="18" y1="30" x2="32" y2="30"/>
-          </svg>
-          <span>resume</span>
-        </a>
-
-        <a href="#" class="icon">
-          <svg viewBox="0 0 48 48">
-            <rect x="6" y="12" width="36" height="26" rx="2"/>
-            <path d="M6 12 L24 27 L42 12"/>
-          </svg>
-          <span>contact</span>
-        </a>
-
-      </nav>
-
-      <!-- TITLE -->
-      <div class="desktop-title">
-        <h1>
-          <span>michelle's</span>
-          <span>desktop</span>
-        </h1>
-      </div>
-
-    </section>
-
-
-  </main>
-
+ <script src="script.js"></script>
 </body>
 </html>
